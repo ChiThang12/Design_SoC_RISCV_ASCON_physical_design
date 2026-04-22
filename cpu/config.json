@@ -1,0 +1,42 @@
+{
+  "DESIGN_NAME": "riscv_cpu_core",
+  "SDC_FILE": "dir::src/constraints.sdc",
+  "VERILOG_FILES": [
+    "dir::src/PIPELINE_REG_ID_EX.v",
+    "dir::src/riscv_cpu_core_v2.v",
+    "dir::src/hazard_detection.v",
+    "dir::src/control.v",
+    "dir::src/alu.v",
+    "dir::src/riscv_multiplier.v",
+    "dir::src/PIPELINE_REG_IF_ID.v",
+    "dir::src/LSU.v",
+    "dir::src/forwarding_unit.v",
+    "dir::src/PIPELINE_REG_EX_MEM.v",
+    "dir::src/inst_mem.v",
+    "dir::src/branch_logic.v",
+    "dir::src/data_mem.v",
+    "dir::src/IFU.v",
+    "dir::src/PIPELINE_REG_MEM_WB.v",
+    "dir::src/PIPELINE_REG_EX_WB.v",
+    "dir::src/imm_gen.v",
+    "dir::src/reg_file.v"
+  ],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 10.0,
+  "FP_SIZING": "absolute",
+  "DIE_AREA": [
+    0,
+    0,
+    900,
+    900
+  ],
+  "PL_TARGET_DENSITY_PCT": 45,
+  "FP_CORE_UTIL": 40,
+  "SYNTH_STRATEGY": "DELAY 1",
+  "PL_TIME_DRIVEN": true,
+  "RUN_POST_CTS_RESIZER_TIMING": true,
+  "RUN_ANTENNA_REPAIR": true,
+  "RT_MAX_LAYER": "met5",
+  "RUN_MAGIC_STREAMOUT": true,
+  "RUN_KLAYOUT_STREAMOUT": true
+}
