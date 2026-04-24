@@ -81,6 +81,7 @@ module PIPELINE_REG_MEM_WB (
                 rd_out         <= rd_in;
                 is_mul_out     <= is_mul_in;
                 mul_result_out <= mul_result_in;
+                mem_data_out   <= 32'h0; // [LINT-FIX] clear when no LSU result (memtoreg_out=0 so WB ignores this)
             end
         end
     end

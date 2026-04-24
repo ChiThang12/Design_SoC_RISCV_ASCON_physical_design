@@ -1,6 +1,8 @@
 {
   "DESIGN_NAME": "riscv_cpu_core",
-  "SDC_FILE": "dir::src/constraints.sdc",
+  "SDC_FILE": "dir::src/cpu_constraints.sdc",
+  "PNR_SDC_FILE": "dir::src/cpu_constraints.sdc",
+  "SIGNOFF_SDC_FILE": "dir::src/cpu_constraints.sdc",
   "VERILOG_FILES": [
     "dir::src/PIPELINE_REG_ID_EX.v",
     "dir::src/riscv_cpu_core_v2.v",
@@ -22,17 +24,24 @@
     "dir::src/reg_file.v"
   ],
   "CLOCK_PORT": "clk",
-  "CLOCK_PERIOD": 10.0,
+  "CLOCK_PERIOD": 7.0,
   "FP_SIZING": "absolute",
   "DIE_AREA": [
     0,
     0,
-    900,
-    900
+    1100,
+    1100
   ],
-  "PL_TARGET_DENSITY_PCT": 45,
-  "FP_CORE_UTIL": 40,
-  "SYNTH_STRATEGY": "DELAY 1",
+  "PL_TARGET_DENSITY_PCT": 35,
+  "FP_CORE_UTIL": 30,
+  "SYNTH_STRATEGY": "DELAY 3",
+  "SYNTH_SIZING": true,
+  "SYNTH_BUFFERING": true,
+  "SYNTH_MAX_FANOUT": 5,
+  "PL_RESIZER_MAX_FANOUT": 5,
+  "PL_RESIZER_TIMING_OPTIMIZATIONS": true,
+  "GLB_RESIZER_TIMING_OPTIMIZATIONS": true,
+  "PL_RESIZER_MAX_SLEW_MARGIN": 20,
   "PL_TIME_DRIVEN": true,
   "RUN_POST_CTS_RESIZER_TIMING": true,
   "RUN_ANTENNA_REPAIR": true,
