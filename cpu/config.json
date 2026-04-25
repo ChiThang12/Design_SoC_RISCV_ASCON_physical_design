@@ -1,6 +1,6 @@
 {
   "DESIGN_NAME": "riscv_cpu_core",
-  "SDC_FILE": "dir::src/cpu_constraints.sdc",
+  "FALLBACK_SDC_FILE": "dir::src/cpu_constraints.sdc",
   "PNR_SDC_FILE": "dir::src/cpu_constraints.sdc",
   "SIGNOFF_SDC_FILE": "dir::src/cpu_constraints.sdc",
   "VERILOG_FILES": [
@@ -14,9 +14,7 @@
     "dir::src/LSU.v",
     "dir::src/forwarding_unit.v",
     "dir::src/PIPELINE_REG_EX_MEM.v",
-    "dir::src/inst_mem.v",
     "dir::src/branch_logic.v",
-    "dir::src/data_mem.v",
     "dir::src/IFU.v",
     "dir::src/PIPELINE_REG_MEM_WB.v",
     "dir::src/PIPELINE_REG_EX_WB.v",
@@ -24,7 +22,7 @@
     "dir::src/reg_file.v"
   ],
   "CLOCK_PORT": "clk",
-  "CLOCK_PERIOD": 7.0,
+  "CLOCK_PERIOD": 6.5,
   "FP_SIZING": "absolute",
   "DIE_AREA": [
     0,
@@ -36,16 +34,15 @@
   "FP_CORE_UTIL": 30,
   "SYNTH_STRATEGY": "DELAY 3",
   "SYNTH_SIZING": true,
-  "SYNTH_BUFFERING": true,
-  "SYNTH_MAX_FANOUT": 5,
-  "PL_RESIZER_MAX_FANOUT": 5,
-  "PL_RESIZER_TIMING_OPTIMIZATIONS": true,
-  "GLB_RESIZER_TIMING_OPTIMIZATIONS": true,
-  "PL_RESIZER_MAX_SLEW_MARGIN": 20,
+  "SYNTH_ABC_BUFFERING": true,
+  "MAX_FANOUT_CONSTRAINT": 5,
+  "RUN_POST_GRT_RESIZER_TIMING": true,
   "PL_TIME_DRIVEN": true,
   "RUN_POST_CTS_RESIZER_TIMING": true,
   "RUN_ANTENNA_REPAIR": true,
   "RT_MAX_LAYER": "met5",
   "RUN_MAGIC_STREAMOUT": true,
-  "RUN_KLAYOUT_STREAMOUT": true
+  "RUN_KLAYOUT_STREAMOUT": true,
+  "DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+  "DESIGN_REPAIR_MAX_CAP_PCT": 40
 }

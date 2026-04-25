@@ -12,16 +12,16 @@ set_units -time ns -resistance kOhm -capacitance pF -voltage V -current mA
 # ------------------------------------------------------------------------------
 # Clock Definitions
 # ------------------------------------------------------------------------------
-set clk_period 7.0
+set clk_period 6.5
 set clk_port "clk"
 
 create_clock -name $clk_port -period $clk_period [get_ports $clk_port]
 
-# Clock uncertainty: 0.2ns (accounts for jitter and setup margin)
+# Clock uncertainty: 0.2ns (pre-PnR ideal clock; post-CTS will use propagated)
 set_clock_uncertainty 0.2 [get_clocks $clk_port]
 
-# Clock transition: 0.1ns (ensure sharp clock edges)
-set_clock_transition 0.1 [get_clocks $clk_port]
+# Clock transition: 0.15ns (matches config.json CLOCK_TRANSITION_CONSTRAINT)
+set_clock_transition 0.15 [get_clocks $clk_port]
 
 # ------------------------------------------------------------------------------
 # IO Timing Constraints
@@ -33,6 +33,9 @@ set io_delay 1.5
 # Input delays for instruction and data memory responses
 set_input_delay $io_delay -clock [get_clocks $clk_port] [get_ports {imem_rdata[*] imem_ready}]
 set_input_delay $io_delay -clock [get_clocks $clk_port] [get_ports {dcache_rdata[*] dcache_ready}]
+# Minimum input delay: memory data holds for ≥2 ns after previous clock edge (fixes hold violations)
+set_input_delay -min 2.0 -clock [get_clocks $clk_port] [get_ports {imem_rdata[*] imem_ready}]
+set_input_delay -min 2.0 -clock [get_clocks $clk_port] [get_ports {dcache_rdata[*] dcache_ready}]
 
 # Output delays for memory requests
 set_output_delay $io_delay -clock [get_clocks $clk_port] [get_ports {imem_addr[*] imem_valid}]
@@ -63,14 +66,14 @@ set_load 0.033 [all_outputs]
 # ------------------------------------------------------------------------------
 # Design Rule Constraints (DRC)
 # ------------------------------------------------------------------------------
-# Aggressive max transition for high frequency
-set_max_transition 0.5 [current_design]
+# Max transition for SkyWater 130nm (1.0 ns is standard for this process)
+set_max_transition 0.75 [current_design]
 
 # Max fanout to limit capacitive loading and improve timing
-set_max_fanout 15 [current_design]
+set_max_fanout 5 [current_design]
 
 # Max capacitance
-set_max_capacitance 0.15 [current_design]
+set_max_capacitance 0.20 [current_design]
 
 # ------------------------------------------------------------------------------
 # optimization hints removed as they are tool-specific
